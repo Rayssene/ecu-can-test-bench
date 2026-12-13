@@ -15,6 +15,8 @@ This project does the same on a small scale:
 3. A **Python script** runs 19 tests by itself: normal values, forbidden values, a broken sensor, even a cable unplugged on purpose. It checks every answer and writes PASS or FAIL into a report.
 4. The bus didn't work at first. The cause was missing termination resistors, found step by step using the chip's own error counters.
 
+![The real test bench](docs/setup_photo.png)
+
 ![Architecture](docs/architecture.png)
 
 ---
