@@ -4,6 +4,17 @@ A low-cost hardware test bench that mirrors the automotive ECU validation workfl
 
 **Result of the latest run: 19 / 19 tests passed, average response time 5.0 ms (max 6.1 ms, requirement < 100 ms). A bus disconnection was detected in 6.8 ms.**
 
+## The project in 30 seconds
+
+A car contains dozens of small computers called **ECUs** (engine, brakes, airbag…) that talk to each other over two shared wires, the **CAN bus**. Before an ECU goes into a car, engineers test it automatically.
+
+This project does the same on a small scale:
+
+1. One Arduino plays an **engine ECU** that knows a temperature.
+2. A second Arduino plays the **tester**. It asks the ECU questions over a real CAN bus, like *"what is your temperature?"*
+3. A **Python script** runs 19 tests by itself: normal values, forbidden values, a broken sensor, even a cable unplugged on purpose. It checks every answer and writes PASS or FAIL into a report.
+4. The bus didn't work at first. The cause was missing termination resistors, found step by step using the chip's own error counters.
+
 ![Architecture](docs/architecture.png)
 
 ---
