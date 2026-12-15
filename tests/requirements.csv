@@ -1,0 +1,11 @@
+req_id;description;test_cases;type
+REQ-01;The ECU reports its temperature on request;TC03 TC05;functional
+REQ-02;The ECU accepts temperatures from -40 °C to 150 °C;TC04 TC06 TC07;functional / boundary
+REQ-03;The ECU rejects temperatures outside -40…150 °C;TC08 TC09;negative / boundary
+REQ-04;The gateway rejects malformed input before it reaches the bus;TC10 TC17;negative
+REQ-05;With an active sensor fault, the ECU reports the fault instead of a value;TC11 TC12 TC13;fault handling
+REQ-06;Normal operation resumes after the fault is cleared;TC14 TC15;fault handling
+REQ-07;Unknown commands are rejected;TC16;negative
+REQ-08;Loss of the CAN bus is detected by the tester;TC18;fault injection
+REQ-09;Communication recovers after reconnection and the ECU keeps its data;TC19;fault injection
+REQ-10;Every answer arrives within 100 ms;ALL_EXCEPT TC18;timing

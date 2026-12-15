@@ -132,6 +132,34 @@ Manual testing is also possible: open the gateway's Serial Monitor (115200 baud,
 
 `firmware/bring_up` contains the first sketches used to bring up the bus (a sender with a loopback self-test option, and a receiver).
 
+## Test management and tooling
+
+Besides the test runner, the repo contains the documents and tools of a small test process:
+
+| File | What it is |
+| --- | --- |
+| [`docs/test_specification.md`](docs/test_specification.md) | Test specification: scope, test environment, approach, entry/exit criteria and all 19 test cases with requirement, precondition, input and expected result |
+| [`tests/requirements.csv`](tests/requirements.csv) | The 10 requirements and the test cases that verify them (single source for traceability) |
+| [`tools/make_report.py`](tools/make_report.py) | Turns every result CSV into an HTML report: requirement coverage, response-time chart, run history |
+| [`can/ecu.dbc`](can/ecu.dbc) | CAN database (Vector DBC format) describing the request and response frames and their signals |
+| [`tools/decode_frames.py`](tools/decode_frames.py) | Decodes raw CAN frames into named signals with the DBC file, like a bus analyser does |
+
+```bash
+python tools/make_report.py     # -> docs/test_report.html
+python tools/decode_frames.py   # decode example frames with can/ecu.dbc
+```
+
+![HTML test report: requirement coverage](docs/test_report.png)
+
+Example of the DBC decoding:
+
+```
+0x100  [02 BF      ]  Request   ServiceId=SET_TEMP, SetTemperature=151
+0x200  [42 02      ]  Response  ResponseId=SET_TEMP_RESP, ResponseStatus=INVALID_VALUE
+0x100  [04         ]  Request   ServiceId=STATUS
+0x200  [44 00 BE 01]  Response  ResponseId=STATUS_RESP, ResponseStatus=OK, StatusTemperature=150, StatusSensorFault=1
+```
+
 ## Debugging lessons
 
 During bring-up the sender always reported `Send failed`. The fault was isolated step by step:
